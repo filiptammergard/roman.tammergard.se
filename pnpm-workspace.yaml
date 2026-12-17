@@ -4,6 +4,12 @@ overrides:
   # 6.1.0 so it keeps matching if the pin moves within 6.x. Can be removed when
   # @vercel/routing-utils drops the 6.1.0 pin.
   "path-to-regexp@>=4.0.0 <6.3.0": "^6.3.0"
+  # svgo (via astro, även i senaste 4.1.0) deklarerar css-what ^7 och
+  # css-select ^6, och 7.x får ingen fix för GHSA-2xp8-p559-r942 /
+  # GHSA-9j36-46c5-8qff / GHSA-4x64-245j-54h4 (fix i 8.1.0). 8.0 ändrar bara
+  # till ESM-only, och svgo och css-select importerar den med import. Kan tas
+  # bort när svgo går till css-what ^8.
+  "css-what@<8.1.0": "^8.1.0"
 
 allowBuilds:
   esbuild: true
